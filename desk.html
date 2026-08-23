@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+        if (!new URLSearchParams(window.location.search).has('started')) {
+            window.location.replace('Welc .html');
+        }
+    </script>
+    <title>Desktop</title>
+    <style>
+    .background-image {
+          position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    min-width: 100%;
+    min-height: 100%;
+    object-fit: cover;
+    z-index:-1;
+     }
+
+.topbar {
+    backdrop-filter: blur(1.2rem);
+    -webkit-backdrop-filter: blur(1.2rem);
+    position: fixed; /* FIX 1: Keeps the bar locked to the top when scrolling */
+    top: 0;
+    right: 0;
+    left: 0;
+    width: 100%;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    height: 7vh;   
+}
+
+#title{
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    margin: 0;
+    color:aliceblue;
+    font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-size: 16px;
+}
+
+#timeElement {
+    margin: 0 0 0 auto;
+                display: flex;
+                flex-direction: column;
+                align-items: flex-end;
+                gap: 0.15rem;
+                max-width: 45vw;
+                padding: 0.35rem 0.75rem;
+                color: aliceblue;
+                font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+                font-size: clamp(0.7rem, 1.8vw, 1rem);
+                line-height: 1.15;
+                text-align: right;
+                border: 1px solid rgba(255, 255, 255, 0.7);
+                border-radius: 2.5rem;;
+                box-sizing: border-box;
+            }
+
+            #timeElement span {
+                display: block;
+                white-space: nowrap;
+            }
+
+            .start-menu {
+                margin-left: 1rem;
+                color: aliceblue;
+            }
+
+            .start-menu summary {
+                cursor: pointer;
+                list-style: none;
+                padding: 0.45rem 0.8rem;
+            }
+
+            .start-menu summary img {
+                display: block;
+                width: 2rem;
+                height: 2rem;
+                object-fit: contain;
+                border-radius:3px;
+                size: 2px;        }
+
+            .start-menu nav {
+                position: absolute;
+                top: 7vh;
+                left: 1rem;
+                display: flex;
+                flex-direction: column;
+                gap: 0.5rem;
+                min-width: 10rem;
+                padding: 0.75rem;
+                background: rgba(20, 20, 20, 0.9);
+            }
+
+            .start-menu a {
+                color: aliceblue;
+            }
+
+            #desktopApps {
+                position: fixed;
+                top: 7vh;
+                left: 1rem;
+                display: flex;
+                flex-direction: column;
+                gap: 0.75rem;
+                z-index: 2;
+            }
+
+            .app-icon {
+                width: 5rem;
+                padding: 0.6rem;
+                color: white;
+                text-align: center;
+                cursor: pointer;
+                background: rgba(0, 0, 0, 0.3);
+                border: 1px solid rgba(255, 255, 255, 0.4);
+                border-radius: 0.5rem;
+            }
+
+            .app-icon strong {
+                display: block;
+                margin-bottom: 0.35rem;
+                font-size: 1.5rem;
+            }
+
+            .app-icon strong img {
+                display: block;
+                width: 2rem;
+                height: 2rem;
+                margin: 0 auto 0.35rem;
+                object-fit: contain;
+                border-radius:10px;
+            }
+
+            .window {
+                position: fixed;
+                display: none;
+                flex-direction: column;
+                width: min(90vw, 25rem);
+                min-width: min(16rem, calc(100vw - 1rem));
+                min-height: min(10rem, calc(100vh - 1rem));
+                max-width: calc(100vw - 1rem);
+                max-height: calc(100vh - 1rem);
+                box-sizing: border-box;
+                resize: both;
+                overflow: hidden;
+                --window-font-size: 1rem;
+                font-size: var(--window-font-size);
+                color: #222;
+                background: rgba(255, 255, 255, 0.92);
+                border: 1px solid rgba(255, 255, 255, 0.9);
+                border-radius: 0.6rem;
+                box-shadow: 0 1rem 2rem rgba(0, 0, 0, 0.35);
+            }
+
+            .window-header {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                padding: 0.65rem 0.75rem;
+                color: white;
+                cursor: grab;
+                background: rgba(30, 30, 30, 0.9);
+                user-select: none;
+                font-size: var(--window-font-size);
+            }
+
+            .window-header:active {
+                cursor: grabbing;
+            }
+
+            .window-header button {
+                cursor: pointer;
+            }
+
+            .window-content {
+                flex: 1 1 auto;
+                min-width: 0;
+                min-height: 0;
+                overflow: auto;
+                padding: 1rem;
+                background-color: aliceblue;
+                font-size: var(--window-font-size);
+            }
+
+            .window-content textarea {
+                width: 100%;
+                min-height: 9rem;
+                box-sizing: border-box;
+            }
+
+            .calculator-display {
+                width: 100%;
+                box-sizing: border-box;
+                margin-bottom: 0.5rem;
+                padding: 0.5rem;
+                font-size: calc(var(--window-font-size) * 1.15);
+                text-align: right;
+            }
+
+            .calculator-buttons {
+                display: grid;
+                grid-template-columns: repeat(4, 1fr);
+                gap: 0.35rem;
+            }
+
+            #nav-menu{
+                border:1px solid black;
+                border-radius: 1rem;
+            }
+
+            #desktop{
+                text-decoration: none;
+                font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+                font-size: medium;
+                color:Aliceblue;
+            }
+
+            #welc {
+                text-decoration: none;
+                font-size:medium;
+                font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            }
+
+            #i {
+            font-size:small;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color:aliceblue;
+            background-color: #222;
+            border: 1px solid black;
+            border-radius:1rem; 
+            }
+
+            #i:hover{
+                transition:ease;
+                background-color:grey;
+                color:antiquewhite;
+            }
+
+            #n{
+               font-size:small;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color:aliceblue;
+            background-color: #222;
+            border: 1px solid black;
+            border-radius:1rem;  
+            }
+
+            #n:hover{
+                transition:ease;
+                background-color:grey;
+                color:antiquewhite;
+            }
+
+            #C{  
+                font-size:small;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color:aliceblue;
+            background-color: #222;
+            border: 1px solid black;
+            border-radius:1rem; 
+
+            }
+
+            #C:hover{
+            transition:ease;
+            background-color:grey;
+            color:antiquewhite;
+            }
+
+            #themeButton {
+                padding: 0.25rem 0.5rem;
+                color: aliceblue;
+                background-color: #222;
+                border: 1px solid black;
+                border-radius: 1rem;
+                font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+                font-size: small;
+                cursor: pointer;
+            }
+
+            #themeButton:hover,
+            #themeButton:focus-visible {
+                background-color: grey;
+                color: antiquewhite;
+                outline: none;
+            }
+
+            #backgroundSelector {
+                padding: 0.25rem 0.5rem;
+                color: aliceblue;
+                background-color: #222;
+                border: 1px solid black;
+                border-radius: 1rem;
+                font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+                font-size: small;
+                cursor: pointer;
+            }
+
+            #backgroundSelector:focus-visible {
+                outline: 2px solid aliceblue;
+                outline-offset: 2px;
+            }
+
+            body[data-theme="light"] .background-image {
+                filter: brightness(1);
+            }
+
+            body[data-theme="dark"] .background-image {
+                filter: brightness(0.55);
+            }
+
+            @media (prefers-color-scheme: dark) {
+                body[data-theme="system"] .background-image {
+                    filter: brightness(0.55);
+                }
+            }
+
+            #about-morphos{
+                font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+                font-size: calc(var(--window-font-size) * 1.15);
+
+            }
+
+            .window-header{
+                border:1px solid black translucent;
+                border-radius:1rem;
+            }
+
+            .close-button{
+                border:1px solid white;
+                border-radius:1rem;
+                font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+                font-size: calc(var(--window-font-size) * 0.85);
+                background-color: rgb(255, 208, 208);
+            }
+
+            .window-content{
+                border:1px solid white;
+                border-radius:2rem;
+                font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+                background-color:bisque;
+
+            }
+
+            #calculatorTitle{
+                font-size: calc(var(--window-font-size) * 1.15);
+                font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+
+            }
+
+            #notesTitle{
+                font-size: calc(var(--window-font-size) * 1.15);
+                font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            }
+
+            #noteText{
+                font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+                font-size: calc(var(--window-font-size) * 0.85);
+            }
+
+            #calculatorDisplay{
+                font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+                font-size: calc(var(--window-font-size) * 1.05);
+            }
+
+            .calculator-button{
+                font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+                font-size: calc(var(--window-font-size) * 0.85);
+                border:1px solid rgb(255, 162, 86);
+                border-radius :2rem;
+                background-color: rgb(255, 206, 145);
+            }
+
+            #calculatorWindow{
+                background-color:rgb(255, 251, 211);
+            }
+
+            #notesWindow{
+                background-color:rgb(255, 251, 211);
+            }
+
+            #aboutWindow{
+                background-color:rgb(255, 251, 211);
+            }
+
+            body[data-theme="dark"] .window {
+                color: #f5ead2;
+                background-color: #2a2414;
+            }
+
+            body[data-theme="dark"] .window-content {
+                color: #f5ead2;
+                background-color: #3b3020;
+                border-color: #806f51;
+            }
+
+            body[data-theme="dark"] .window-content textarea,
+            body[data-theme="dark"] .calculator-display {
+                color: #f5ead2;
+                background-color: #211c12;
+                border-color: #806f51;
+            }
+
+            body[data-theme="dark"] .calculator-button {
+                color: #f5ead2;
+                background-color: #6b3f22;
+                border-color: #c47a43;
+            }
+
+            body[data-theme="dark"] .close-button {
+                color: #f5ead2;
+                background-color: #552a2a;
+                border-color: #c58f8f;
+            }
+
+            @media (prefers-color-scheme: dark) {
+                body[data-theme="system"] .window {
+                    color: #f5ead2;
+                    background-color: #2a2414;
+                }
+
+                body[data-theme="system"] .window-content {
+                    color: #f5ead2;
+                    background-color: #3b3020;
+                    border-color: #806f51;
+                }
+
+                body[data-theme="system"] .window-content textarea,
+                body[data-theme="system"] .calculator-display {
+                    color: #f5ead2;
+                    background-color: #211c12;
+                    border-color: #806f51;
+                }
+
+                body[data-theme="system"] .calculator-button {
+                    color: #f5ead2;
+                    background-color: #6b3f22;
+                    border-color: #c47a43;
+                }
+
+                body[data-theme="system"] .close-button {
+                    color: #f5ead2;
+                    background-color: #552a2a;
+                    border-color: #c58f8f;
+                }
+            }
+
+            
+
+
+    </style>
+</head>
+<body>
+    <div class="topbar">
+        <details class="start-menu">
+            <summary>
+                <img src="Screenshot 2026-08-22 171614.png" alt="Start menu">
+            </summary>
+            <nav  id='nav-menu' aria-label="Start menu">
+                <a id="desktop" href="desk.html?started=1">Desktop</a>
+                <a id="welc" href="Welc .html">Welcome</a>
+                <button id="i" type="button" data-open="aboutWindow">About MorphOS</button>
+                <button id='n' type="button" data-open="notesWindow">Notes</button>
+                <button id="C" type="button" data-open="calculatorWindow">Calculator</button>
+                <button id="themeButton" type="button" aria-label="Change theme">Theme: System</button>
+                <label for="backgroundSelector">Background</label>
+                <select id="backgroundSelector" aria-label="Choose background image">
+                    <option value="jack-anstey-XVoyX7l9ocY-unsplash.jpg">Jack Anstey</option>
+                    <option value="anders-jilden-cYrMQA7a3Wc-unsplash.jpg">Anders Jilden</option>
+                    <option value="dario-jud-9-fWN3MsWss-unsplash.jpg">Dario Jud</option>
+                    <option value="ian-dooley-DuBNA1QMpPA-unsplash.jpg">Ian Dooley</option>
+                    <option value="jms-kFHz9Xh3PPU-unsplash.jpg">JMS</option>
+                    <option value="johannes-plenio-hvrpOmuMrAI-unsplash.jpg">Johannes Plenio</option>
+                    <option value="jonatan-pie-3l3RwQdHRHg-unsplash.jpg">Jonatan Pie</option>
+                    <option value="milad-fakurian-8cOzOWgk9Qo-unsplash.jpg">Milad Fakurian</option>
+                    <option value="pietro-de-grandi-T7K4aEPoGGk-unsplash.jpg">Pietro De Grandi</option>
+                    <option value="ryan-klaus-Xa0BLOXVxrQ-unsplash.jpg">Ryan Klaus</option>
+                </select>
+            </nav>
+        </details>
+        <p id="title">
+            MorphOS
+        </p>
+        <p id="timeElement">
+              <span id="dateElement"></span>
+              <span id="clockElement"></span>
+        </p>
+    </div>
+    <img class="background-image" src="jack-anstey-XVoyX7l9ocY-unsplash.jpg" alt="Background Image">
+
+    <main id="desktopApps" aria-label="Applications">
+        <button class="app-icon" type="button" data-open="aboutWindow">
+            <strong>i</strong>
+            About
+        </button>
+        <button class="app-icon" type="button" data-open="notesWindow">
+            <strong>
+                <img id="noteIcon" src="spiral-empty-notepad-paper-template-office-schoolwork_1017-61262.avif" alt="Notes">
+            </strong>
+            Notes
+        </button>
+        <button class="app-icon" type="button" data-open="calculatorWindow">
+            <strong>
+                <img id="calcIcon" src="images.png" alt="Calculator">
+            </strong>
+            Calculator
+        </button>
+    </main>
+
+    <section class="window" id="aboutWindow" aria-labelledby="aboutTitle">
+        <header class="window-header">
+            <span id="about-morphos">About</span>
+            <button class="close-button" type="button" data-close="aboutWindow" aria-label="Close About MorphOS">Close</button>
+        </header>
+        <div class="window-content">
+            <h2>MorphOS</h2>
+            <p>A small web-based operating system, built just a project and for experimenting on flexbox, menu,dragable widows, etc. .</p>
+        </div>
+    </section>
+
+    <section class="window" id="notesWindow" aria-labelledby="notesTitle">
+        <header class="window-header">
+            <span id="notesTitle">Notes</span>
+            <button 
+            class="close-button" type="button" data-close="notesWindow" aria-label="Close Notes">Close</button>
+        </header>
+        <div class="window-content">
+            <label for="notesText">Write something</label>
+            <textarea id="notesText" placeholder="Your notes go here..."></textarea>
+        </div>
+    </section>
+
+    <section class="window" id="calculatorWindow" aria-labelledby="calculatorTivtle">
+        <header class="window-header">
+            <span id="calculatorTitle">Calculator</span>
+            <button 
+            class="close-button" type="button" data-close="calculatorWindow" aria-label="Close Calculator">Close</button>
+        </header>
+        <div class="window-content">
+            <input class="calculator-display" id="calculatorDisplay" type="text" value="0" readonly aria-label="Calculator display">
+            <div class="calculator-buttons">
+                <button class="calculator-button" type="button" data-calc="9">9</button>
+                <button class="calculator-button" type="button" data-calc="/">/</button>
+                <button class="calculator-button" type="button" data-calc="4">4</button>
+                <button class="calculator-button" type="button" data-calc="5">5</button>
+                <button class="calculator-button" type="button" data-calc="6">6</button>
+                <button class="calculator-button" type="button" data-calc="*">*</button>
+                <button class="calculator-button" type="button" data-calc="1">1</button>
+                <button class="calculator-button" type="button" data-calc="2">2</button>
+                <button class="calculator-button" type="button" data-calc="3">3</button>
+                <button class="calculator-button" type="button" data-calc="-">-</button>
+                <button class="calculator-button" type="button" data-calc="C">C</button>
+                <button class="calculator-button" type="button" data-calc="0">0</button>
+                <button class="calculator-button" type="button" data-calc="=">=</button>
+                <button class="calculator-button" type="button" data-calc="+">+</button>
+                <button class="calculator-button" type="button" data-calc="7">7</button>
+                <button class="calculator-button" type="button" data-calc="8">8</button>
+            </div>
+        </div>
+    </section>
+    
+
+    <script>
+        const backgroundImage = document.querySelector('.background-image');
+        const backgroundSelector = document.querySelector('#backgroundSelector');
+        const savedBackground = localStorage.getItem('morphos-background');
+
+        function applyBackground(filename) {
+            backgroundImage.src = filename;
+            backgroundSelector.value = filename;
+            localStorage.setItem('morphos-background', filename);
+        }
+
+        const initialBackground = Array.from(backgroundSelector.options).some((option) => option.value === savedBackground)
+            ? savedBackground
+            : backgroundSelector.value;
+        applyBackground(initialBackground);
+        backgroundSelector.addEventListener('change', () => applyBackground(backgroundSelector.value));
+
+        const themeOptions = ['light', 'dark', 'system'];
+        const themeButton = document.querySelector('#themeButton');
+        const savedTheme = localStorage.getItem('morphos-theme');
+        let currentTheme = themeOptions.includes(savedTheme) ? savedTheme : 'system';
+
+        function applyTheme(theme) {
+            currentTheme = theme;
+            document.body.dataset.theme = theme;
+            themeButton.textContent = `Theme: ${theme[0].toUpperCase()}${theme.slice(1)}`;
+            localStorage.setItem('morphos-theme', theme);
+        }
+
+        applyTheme(currentTheme);
+        themeButton.addEventListener('click', () => {
+            const nextTheme = themeOptions[(themeOptions.indexOf(currentTheme) + 1) % themeOptions.length];
+            applyTheme(nextTheme);
+        });
+
+        function updateTime() {
+              const now = new Date();
+              document.querySelector('#dateElement').textContent = now.toLocaleDateString();
+              document.querySelector('#clockElement').textContent = now.toLocaleTimeString();
+        }
+
+        updateTime();
+        setInterval(updateTime, 1000);
+
+        let highestWindowIndex = 100;
+        const startMenu = document.querySelector('.start-menu');
+
+        const windowResizeObserver = new ResizeObserver((entries) => {
+            entries.forEach(({ target, contentRect }) => {
+                const fontSize = Math.max(12, Math.min(18, contentRect.width * 0.064));
+                target.style.setProperty('--window-font-size', `${fontSize}px`);
+            });
+        });
+
+        document.querySelectorAll('.window').forEach((windowElement) => {
+            windowResizeObserver.observe(windowElement);
+        });
+
+        function bringWindowToFront(windowElement) {
+            windowElement.style.zIndex = ++highestWindowIndex;
+        }
+
+        function openWindow(windowId) {
+            const windowElement = document.querySelector(`#${windowId}`);
+            if (!windowElement) return;
+            windowElement.style.display = 'flex';
+            bringWindowToFront(windowElement);
+        }
+
+        function closeWindow(windowId) {
+            const windowElement = document.querySelector(`#${windowId}`);
+            if (windowElement) windowElement.style.display = 'none';
+        }
+
+        document.querySelectorAll('[data-open]').forEach((button) => {
+            button.addEventListener('click', () => openWindow(button.dataset.open));
+        });
+
+        document.querySelectorAll('[data-close]').forEach((button) => {
+            button.addEventListener('click', () => closeWindow(button.dataset.close));
+        });
+
+        document.addEventListener('click', (event) => {
+            if (!startMenu.contains(event.target)) startMenu.removeAttribute('open');
+        });
+
+        document.querySelectorAll('.window').forEach((windowElement) => {
+            const header = windowElement.querySelector('.window-header');
+            windowElement.addEventListener('pointerdown', () => bringWindowToFront(windowElement));
+            header.addEventListener('pointerdown', (event) => {
+                event.preventDefault();
+                const startX = event.clientX;
+                const startY = event.clientY;
+                const startLeft = windowElement.offsetLeft;
+                const startTop = windowElement.offsetTop;
+
+                function moveWindow(moveEvent) {
+                    windowElement.style.left = `${startLeft + moveEvent.clientX - startX}px`;
+                    windowElement.style.top = `${startTop + moveEvent.clientY - startY}px`;
+                }
+
+                function stopMoving() {
+                    document.removeEventListener('pointermove', moveWindow);
+                    document.removeEventListener('pointerup', stopMoving);
+                }
+
+                document.addEventListener('pointermove', moveWindow);
+                document.addEventListener('pointerup', stopMoving);
+            });
+        });
+
+        const calculatorDisplay = document.querySelector('#calculatorDisplay');
+        document.querySelectorAll('[data-calc]').forEach((button) => {
+            button.addEventListener('click', () => {
+                const value = button.dataset.calc;
+                if (value === 'C') calculatorDisplay.value = '0';
+                else if (value === '=') {
+                    try {
+                        calculatorDisplay.value = String(Function(`return ${calculatorDisplay.value}`)());
+                    } catch {
+                        calculatorDisplay.value = 'Error';
+                    }
+                } else {
+                    calculatorDisplay.value = calculatorDisplay.value === '0' || calculatorDisplay.value === 'Error'
+                        ? value
+                        : calculatorDisplay.value + value;
+                }
+            });
+        });
+    </script>
+</body>
+</html>
