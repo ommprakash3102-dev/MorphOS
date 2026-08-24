@@ -549,6 +549,8 @@
         <div class="window-content">
             <input class="calculator-display" id="calculatorDisplay" type="text" value="0" readonly aria-label="Calculator display">
             <div class="calculator-buttons">
+                <button class="calculator-button" type="button" data-calc="7">7</button>
+                <button class="calculator-button" type="button" data-calc="8">8</button>
                 <button class="calculator-button" type="button" data-calc="9">9</button>
                 <button class="calculator-button" type="button" data-calc="/">/</button>
                 <button class="calculator-button" type="button" data-calc="4">4</button>
@@ -563,8 +565,6 @@
                 <button class="calculator-button" type="button" data-calc="0">0</button>
                 <button class="calculator-button" type="button" data-calc="=">=</button>
                 <button class="calculator-button" type="button" data-calc="+">+</button>
-                <button class="calculator-button" type="button" data-calc="7">7</button>
-                <button class="calculator-button" type="button" data-calc="8">8</button>
             </div>
         </div>
     </section>
@@ -682,22 +682,46 @@
         });
 
         const calculatorDisplay = document.querySelector('#calculatorDisplay');
-        document.querySelectorAll('[data-calc]').forEach((button) => {
-            button.addEventListener('click', () => {
-                const value = button.dataset.calc;
-                if (value === 'C') calculatorDisplay.value = '0';
-                else if (value === '=') {
-                    try {
-                        calculatorDisplay.value = String(Function(`return ${calculatorDisplay.value}`)());
-                    } catch {
-                        calculatorDisplay.value = 'Error';
-                    }
-                } else {
-                    calculatorDisplay.value = calculatorDisplay.value === '0' || calculatorDisplay.value === 'Error'
-                        ? value
-                        : calculatorDisplay.value + value;
+        const calculatorWindow = document.querySelector('#calculatorWindow');
+
+        function handleCalculatorInput(value) {
+            if (value === 'C') calculatorDisplay.value = '0';
+            else if (value === '=') {
+                try {
+                    calculatorDisplay.value = String(Function(`return ${calculatorDisplay.value}`)());
+                } catch {
+                    calculatorDisplay.value = 'Error';
                 }
-            });
+            } else if (value === 'Backspace') {
+                calculatorDisplay.value = calculatorDisplay.value.length > 1
+                    ? calculatorDisplay.value.slice(0, -1)
+                    : '0';
+            } else {
+                calculatorDisplay.value = calculatorDisplay.value === '0' || calculatorDisplay.value === 'Error'
+                    ? value
+                    : calculatorDisplay.value + value;
+            }
+        }
+
+        document.querySelectorAll('[data-calc]').forEach((button) => {
+            button.addEventListener('click', () => handleCalculatorInput(button.dataset.calc));
+        });
+
+        document.addEventListener('keydown', (event) => {
+            if (calculatorWindow.style.display !== 'flex') return;
+            if (/^[0-9+\-*/]$/.test(event.key)) {
+                event.preventDefault();
+                handleCalculatorInput(event.key);
+            } else if (event.key === 'Enter' || event.key === '=') {
+                event.preventDefault();
+                handleCalculatorInput('=');
+            } else if (event.key === 'Escape') {
+                event.preventDefault();
+                handleCalculatorInput('C');
+            } else if (event.key === 'Backspace') {
+                event.preventDefault();
+                handleCalculatorInput('Backspace');
+            }
         });
     </script>
 </body>
