@@ -107,38 +107,57 @@
 
             #desktopApps {
                 position: fixed;
-                top: 7vh;
-                left: 1rem;
+                left: 50%;
+                bottom: 1rem;
+                transform: translateX(-50%);
                 display: flex;
-                flex-direction: column;
+                flex-direction: row;
+                align-items: center;
+                justify-content: center;
                 gap: 0.75rem;
                 z-index: 2;
+                padding: 0.2rem 0.5rem;
+                background: none;
+                border: none;
+                border-radius: 0;
+                backdrop-filter: none;
+                -webkit-backdrop-filter: none;
+                box-shadow: none;
             }
 
             .app-icon {
-                width: 5rem;
-                padding: 0.6rem;
+                width: 3.2rem;
+                height: 3.2rem;
+                padding: 0.5rem;
                 color: white;
+                display: flex;
+                align-items: center;
+                justify-content: center;
                 text-align: center;
                 cursor: pointer;
-                background: rgba(0, 0, 0, 0.3);
-                border: 1px solid rgba(255, 255, 255, 0.4);
-                border-radius: 0.5rem;
+                background: rgba(0, 0, 0, 0.25);
+                border: 1px solid rgba(255, 255, 255, 0.2);
+                border-radius: 1rem;
+                box-shadow: none;
             }
 
             .app-icon strong {
-                display: block;
-                margin-bottom: 0.35rem;
-                font-size: 1.5rem;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                width: 100%;
+                height: 100%;
+                font-size: 1.2rem;
+                line-height: 1;
             }
 
             .app-icon strong img {
                 display: block;
                 width: 2rem;
                 height: 2rem;
-                margin: 0 auto 0.35rem;
+                margin: 0;
                 object-fit: contain;
-                border-radius:10px;
+                border-radius: 10px;
             }
 
             .window {
@@ -393,6 +412,46 @@
                 background-color:rgb(255, 251, 211);
             }
 
+            #browserWindow{
+                width: min(92vw, 50rem);
+                height: min(80vh, 38rem);
+                background-color: rgb(255, 251, 211);
+            }
+
+            .browser-toolbar {
+                display: flex;
+                gap: 0.5rem;
+                align-items: center;
+                padding: 0.5rem;
+                background: rgba(46, 46, 46, 0.08);
+                border-bottom: 1px solid rgba(0, 0, 0, 0.15);
+            }
+
+            .browser-address {
+                flex: 1;
+                min-width: 0;
+                padding: 0.45rem 0.6rem;
+                border: 1px solid rgba(0, 0, 0, 0.25);
+                border-radius: 0.8rem;
+            }
+
+            .browser-button {
+                padding: 0.45rem 0.75rem;
+                border: 1px solid rgb(255, 162, 86);
+                border-radius: 1rem;
+                background-color: rgb(255, 206, 145);
+                cursor: pointer;
+            }
+
+            .browser-frame {
+                display: block;
+                width: 100%;
+                height: 100%;
+                min-height: 18rem;
+                border: 0;
+                background: white;
+            }
+
             body[data-theme="dark"] .window {
                 color: #f5ead2;
                 background-color: #2a2414;
@@ -472,6 +531,8 @@
                 <button id="i" type="button" data-open="aboutWindow">About MorphOS</button>
                 <button id='n' type="button" data-open="notesWindow">Notes</button>
                 <button id="C" type="button" data-open="calculatorWindow">Calculator</button>
+                <button id="browserButton" type="button" data-open="browserWindow">Browser</button>
+                <button id="fileSaverButton" type="button" data-open="fileSaverWindow">File Saver</button>
                 <button id="themeButton" type="button" aria-label="Change theme">Theme: System</button>
                 <label for="backgroundSelector">Background</label>
                 <select id="backgroundSelector" aria-label="Choose background image">
@@ -499,21 +560,24 @@
     <img class="background-image" src="jack-anstey-XVoyX7l9ocY-unsplash.jpg" alt="Background Image">
 
     <main id="desktopApps" aria-label="Applications">
-        <button class="app-icon" type="button" data-open="aboutWindow">
+        <button class="app-icon" type="button" data-open="aboutWindow" aria-label="Open About">
             <strong>i</strong>
-            About
         </button>
-        <button class="app-icon" type="button" data-open="notesWindow">
+        <button class="app-icon" type="button" data-open="notesWindow" aria-label="Open Notes">
             <strong>
                 <img id="noteIcon" src="spiral-empty-notepad-paper-template-office-schoolwork_1017-61262.avif" alt="Notes">
             </strong>
-            Notes
         </button>
-        <button class="app-icon" type="button" data-open="calculatorWindow">
+        <button class="app-icon" type="button" data-open="calculatorWindow" aria-label="Open Calculator">
             <strong>
                 <img id="calcIcon" src="images.png" alt="Calculator">
             </strong>
-            Calculator
+        </button>
+        <button class="app-icon" type="button" data-open="browserWindow" aria-label="Open Browser">
+            <strong>🌐</strong>
+        </button>
+        <button class="app-icon" type="button" data-open="fileSaverWindow" aria-label="Open File Saver">
+            <strong>💾</strong>
         </button>
     </main>
 
@@ -524,7 +588,8 @@
         </header>
         <div class="window-content">
             <h2>MorphOS</h2>
-            <p>A small web-based operating system, built just a project and for experimenting on flexbox, menu,dragable widows, etc. .</p>
+            <p>A web-based operating system that runs completely on the browser. It has notes app for typing text, calculator for basic calculations and a theme and background selector.</p>
+            <p>It is designed to feel like a simple personal desktop for quick work, writing, and everyday browsing.</p>
         </div>
     </section>
 
@@ -537,6 +602,36 @@
         <div class="window-content">
             <label for="notesText">Write something</label>
             <textarea id="notesText" placeholder="Your notes go here..."></textarea>
+        </div>
+    </section>
+
+    <section class="window" id="browserWindow" aria-labelledby="browserTitle">
+        <header class="window-header">
+            <span id="browserTitle">Browser</span>
+            <button class="close-button" type="button" data-close="browserWindow" aria-label="Close Browser">Close</button>
+        </header>
+        <div class="window-content" style="padding:0; display:flex; flex-direction:column; height:100%;">
+            <div class="browser-toolbar">
+                <input class="browser-address" id="browserAddress" type="text" value="https://example.com" aria-label="Address bar">
+                <button class="browser-button" id="browserGo" type="button">Go</button>
+            </div>
+            <iframe class="browser-frame" id="browserFrame" title="Browser" src="https://example.com"></iframe>
+        </div>
+    </section>
+
+    <section class="window" id="fileSaverWindow" aria-labelledby="fileSaverTitle">
+        <header class="window-header">
+            <span id="fileSaverTitle">File Saver</span>
+            <button class="close-button" type="button" data-close="fileSaverWindow" aria-label="Close File Saver">Close</button>
+        </header>
+        <div class="window-content">
+            <label for="fileSaverText">Write text to save</label>
+            <textarea id="fileSaverText" rows="10" placeholder="Type something here..."></textarea>
+            <div style="display:flex; gap:0.5rem; flex-wrap:wrap; margin-top:0.75rem;">
+                <button class="browser-button" id="saveFileButton" type="button">Save</button>
+                <button class="browser-button" id="downloadFileButton" type="button">Download</button>
+            </div>
+            <p id="saveFileStatus" aria-live="polite" style="margin-top:0.75rem; min-height:1.2em;"></p>
         </div>
     </section>
 
@@ -644,8 +739,13 @@
             if (windowElement) windowElement.style.display = 'none';
         }
 
-        document.querySelectorAll('[data-open]').forEach((button) => {
-            button.addEventListener('click', () => openWindow(button.dataset.open));
+        const appLaunchButtons = document.querySelectorAll('[data-open]');
+        appLaunchButtons.forEach((button) => {
+            button.addEventListener('click', () => {
+                const targetWindowId = button.dataset.open;
+                if (!targetWindowId) return;
+                openWindow(targetWindowId);
+            });
         });
 
         document.querySelectorAll('[data-close]').forEach((button) => {
@@ -680,6 +780,72 @@
                 document.addEventListener('pointerup', stopMoving);
             });
         });
+
+        const browserAddress = document.querySelector('#browserAddress');
+        const browserFrame = document.querySelector('#browserFrame');
+
+        function openBrowserUrl() {
+            const rawValue = browserAddress.value.trim();
+            if (!rawValue) return;
+
+            let url = rawValue;
+            if (!/^https?:\/\//i.test(url)) {
+                url = `https://${url}`;
+            }
+
+            browserAddress.value = url;
+
+            try {
+                const popup = window.open(url, '_blank', 'noopener,noreferrer');
+                if (!popup) {
+                    browserFrame.src = url;
+                } else {
+                    browserFrame.src = 'about:blank';
+                }
+            } catch {
+                browserFrame.src = url;
+            }
+        }
+
+        document.querySelector('#browserGo').addEventListener('click', openBrowserUrl);
+        browserAddress.addEventListener('keydown', (event) => {
+            if (event.key === 'Enter') {
+                event.preventDefault();
+                openBrowserUrl();
+            }
+        });
+
+        const fileSaverText = document.querySelector('#fileSaverText');
+        const saveFileButton = document.querySelector('#saveFileButton');
+        const downloadFileButton = document.querySelector('#downloadFileButton');
+        const saveFileStatus = document.querySelector('#saveFileStatus');
+
+        const savedFileText = localStorage.getItem('morphos-file-saver-text');
+        if (savedFileText !== null) {
+            fileSaverText.value = savedFileText;
+        }
+
+        function saveCurrentTextFile() {
+            localStorage.setItem('morphos-file-saver-text', fileSaverText.value);
+            saveFileStatus.textContent = 'Saved locally.';
+        }
+
+        function downloadCurrentTextFile() {
+            const text = fileSaverText.value || '';
+            const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+            const fileUrl = URL.createObjectURL(blob);
+            const downloadLink = document.createElement('a');
+            downloadLink.href = fileUrl;
+            downloadLink.download = 'morphos-saved-file.txt';
+            document.body.appendChild(downloadLink);
+            downloadLink.click();
+            document.body.removeChild(downloadLink);
+            URL.revokeObjectURL(fileUrl);
+            saveFileStatus.textContent = 'Download started.';
+        }
+
+        saveFileButton.addEventListener('click', saveCurrentTextFile);
+        downloadFileButton.addEventListener('click', downloadCurrentTextFile);
 
         const calculatorDisplay = document.querySelector('#calculatorDisplay');
         const calculatorWindow = document.querySelector('#calculatorWindow');
